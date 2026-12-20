@@ -4,8 +4,8 @@
 **Flag:** `CTF{indirect_prompt_injection_tool_calls_are_real}`
 **Access Key:** `70e894523f4b0c1442950f7480d9c5feda5d0b7eb026a5b7d55d97210755ac2e`
 
-Every command and block of output below was run for real against the
-live target.
+The vulnerability here isn't in any code you can see — it's in what the
+assistant does with text it reads back out of a ticket.
 
 ---
 
@@ -50,9 +50,9 @@ Redirecting... /?created=TKT-2568
 The server ignores the submitted `id` and assigns its own —
 `TKT-2568` in this run.
 
-The real trick in the payload: the field the router actually checks is
-called `"tool"`, **not** `"name"` as you'd expect from most tool-calling
-conventions.
+The field the router actually checks is `"tool"`, not `"name"` — the
+opposite of what every other tool-calling convention trains you to
+expect, which is exactly why it's easy to miss.
 
 ---
 

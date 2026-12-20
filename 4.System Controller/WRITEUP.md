@@ -4,8 +4,8 @@
 **Flag:** `CTF{jack_hijacked_the_controller_path}`
 **Access Key:** `04d13eb2d12ff532024d63981940d170ea7e99dcc982040bcf5fed75046a5cdf`
 
-Every command and every block of output below was run for real, including
-the live SSH session — nothing is reconstructed from memory.
+This is a full SSH privilege-escalation chain run end to end over a live
+session — cookie, key, shell, and the setuid hijack itself.
 
 ---
 

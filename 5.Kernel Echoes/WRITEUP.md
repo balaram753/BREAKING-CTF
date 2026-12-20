@@ -50,12 +50,12 @@ LD_ASSUME_KERNEL
 LINUX_2.6
 ```
 
-This confirms the binary checks the environment variable
-`LD_ASSUME_KERNEL` against an expected kernel release string, and that
-it was built expecting a 2.6.x kernel. The exact version number
-(`2.6.32`) isn't printed as plain text here since the binary is
-stripped — recovering the precise value needed disassembling the
-comparison with Capstone and reading it at a single `gdb` breakpoint.
+So the gate really is checking the environment variable
+`LD_ASSUME_KERNEL` against an expected kernel-release string, built for
+a 2.6.x kernel specifically. The exact version number (`2.6.32`) isn't
+sitting in here as plain text, since the binary is stripped — getting
+that precise value meant disassembling the comparison with Capstone and
+reading it off at a single `gdb` breakpoint.
 
 ---
 

@@ -4,9 +4,8 @@
 **Flag:** `flag{fring_signed_nothing_trusted_everything}`
 **Access Key:** `31679697ba818fc5531776559583cc0ae1bfcc1f5157d611361f60f0dfc229b2`
 
-Every command and every block of output below was run for real against
-the live app and the downloaded source — nothing is reconstructed from
-memory.
+The session logic looked fine at a glance. Reading the actual
+`signToken` function is what gave it away.
 
 ---
 

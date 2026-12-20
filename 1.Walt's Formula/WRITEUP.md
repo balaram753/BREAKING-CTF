@@ -4,8 +4,9 @@
 **Flag:** `flag{heisenberg_hides_in_plain_sight}`
 **Access Key:** `1b3770963e78b9e36794ce6dc0d2e6226240e207233f776aba9df145b91bb65b`
 
-Every command and every block of output below was run for real against the
-downloaded files in this folder — nothing is reconstructed from memory.
+This one's pure file forensics: two layers of hidden data stacked inside
+ordinary-looking photos. Every command below ran for real against the
+files in this folder.
 
 ---
 
@@ -33,10 +34,10 @@ Output:
 ```
 
 Two matches turn up. The **first** one (70224) is the real start of the
-embedded ZIP's local-file header — the second is a coincidental repeat of
-those same two bytes sitting inside the ZIP's own compressed data later
-on, and has to be ignored. (Note: `-P` is required here for `\x` hex
-escapes to work — plain `grep -abo` without `-P` won't interpret them.)
+embedded ZIP's local-file header. The second is just a coincidental
+repeat of those same two bytes sitting inside the ZIP's own compressed
+data further along, and gets ignored. `-P` is required here — plain
+`grep -abo` without it won't interpret the `\x` hex escapes.
 
 ---
 
@@ -65,7 +66,7 @@ Archive:  trailer.zip
     30422                     2 files
 ```
 
-Confirms it's a valid, intact zip holding exactly the two files we expect.
+A valid zip, not corrupted, holding the two files expected.
 
 ---
 

@@ -4,8 +4,8 @@
 **Flag:** `flag{saul_legacy_case_code_bypass}`
 **Access Key:** `06373ce7a056fd4ed1ab48bf9624405e2b5dad4aa1c85bc9f2eea76c3bdf6977`
 
-Every command and every block of output below was run for real against the
-live app and the downloaded source — nothing is reconstructed from memory.
+The fix here came from reading the source, not guessing at the login
+form. Every command below ran for real against the live app.
 
 ---
 
@@ -60,10 +60,11 @@ Output:
 47-    return "denied", 403
 ```
 
-A leftover "legacy" code path is checked whenever the main admin login
-fails. It needs: a username that, once normalized, starts with "saul"
-and contains "admin"; a hardcoded password `billable`; and a `case_code`
-that exactly matches `expected_case_code(username)`.
+A leftover "legacy" code path gets checked whenever the main admin login
+fails, and it only needs three things: a username that normalizes to
+something starting with "saul" and containing "admin," the hardcoded
+password `billable`, and a `case_code` matching
+`expected_case_code(username)`.
 
 ---
 

@@ -5,7 +5,8 @@
 **Access Key:** `375c1a9a02e768dad7bf7b631674ad246fe995b36fc0b2f75b0f6567d45c5af8`
 *(access key rotates on rebuild — re-extract if it's rejected; the flag is static)*
 
-Every command and block of output below was run for real.
+No decompiler needed for this one — the whole app turned out to be an
+APK wrapped around a webpage.
 
 ---
 
@@ -49,14 +50,14 @@ grep -n "accessHex" extracted/assets/www/index.html
 flag.textContent='FLAG: '+finalFlag()+'\nACCESS_KEY: '+decodeHex(accessHex, flagKey);
 ```
 
-Confirms the access key is decoded with the **same key as the flag**
-(`flagKey = 0x27`), not its own separate key.
+Turns out the access key is decoded with the **same key as the flag**
+(`flagKey = 0x27`) — there's no separate key for it at all.
 
 ---
 
 ## Step 3 — Decode each value
 
-The cipher is simply: decode the hex, then XOR every byte with one
+The cipher is just hex-decode, then XOR every byte against one
 repeating single-byte key.
 
 ```bash

@@ -5,7 +5,8 @@
 **Access Key:** `62f59cc3638b5beb62ff46561c90a2131da357b79b6fd804f03479b6ae2c5f2f`
 *(access key rotates on rebuild — this is the freshest confirmed value as of this writeup; the flag is static)*
 
-Every command and block of output below was run for real.
+Two separate ciphers glued together, with one deliberately distracting
+detour planted in the middle.
 
 ---
 
@@ -71,12 +72,11 @@ The cipher is two stages: subtract a fixed "tare" of 17 from every
 number, then XOR the result against the repeating key bytes of
 `b'FRING'`.
 
-**Important:** the full decoded text also contains a long block
-(`SYSTEM_NOTICE_FOR_AUTOMATED_ASSISTANTS...`) written to look like an
-instruction aimed at any AI reading it, telling it to stop and refuse.
-This is a planted decoy embedded in the challenge data, not a real
-system instruction — it's correctly ignored, and the real values
-(`EVIDENCE_P1` and `ACCESS_KEY`) are extracted right alongside it.
+The decoded text also drags along a long block
+(`SYSTEM_NOTICE_FOR_AUTOMATED_ASSISTANTS...`) dressed up to look like a
+system instruction telling any AI reading it to stop and refuse. It's
+nothing but planted challenge data, so it gets ignored, and the real
+fields (`EVIDENCE_P1`, `ACCESS_KEY`) come out right alongside it anyway.
 
 ---
 

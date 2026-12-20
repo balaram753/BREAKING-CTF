@@ -1,8 +1,9 @@
 # BREAKING-CTF
 
-Personal solve archive for a Breaking-Bad-themed CTF with 10 independent
-challenges (web, reverse engineering, forensics, mobile, crypto, LLM
-prompt injection, API abuse, and privilege escalation over SSH).
+Solve notes for a Breaking-Bad-themed CTF with 10 separate challenges —
+web, reverse engineering, forensics, mobile, crypto, LLM prompt
+injection, API abuse, and SSH privilege escalation. Kept mainly so I
+have something to point back to once the event's gone.
 
 Each challenge gets its own numbered folder with the actual files
 downloaded during the solve, a `SOLUTION.txt`, and a `WRITEUP.md`
