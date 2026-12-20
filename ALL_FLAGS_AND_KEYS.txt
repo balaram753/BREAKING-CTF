@@ -1,0 +1,36 @@
+BREAKING CTF - all 10 challenges, flags and access keys
+(captured and verified 2026-12-20; access keys rotate on container
+rebuild - the flags themselves are static)
+
+01 Walt's Formula      flag{heisenberg_hides_in_plain_sight}
+                        1b3770963e78b9e36794ce6dc0d2e6226240e207233f776aba9df145b91bb65b
+
+02 PCAP Lab             CTF{pcap_archive_spot_the_odd_receipt}
+                        7202ba8d51a6a931647d861daa5b17f0ec479876aacd6b666d800dd2e1f18b4b
+
+03 Saul's Portal        flag{saul_legacy_case_code_bypass}
+                        06373ce7a056fd4ed1ab48bf9624405e2b5dad4aa1c85bc9f2eea76c3bdf6977
+
+04 System Controller    CTF{jack_hijacked_the_controller_path}
+                        04d13eb2d12ff532024d63981940d170ea7e99dcc982040bcf5fed75046a5cdf
+
+05 Kernel Echoes        CTF{kernel_echoes_need_old_runtime}
+                        5cd5eead59474cefc2089764040568f254b63b566dbcd4811c8ef136495a8dc9
+
+06 RedLine Relay        CTF{redline_mobile_static_secret_chain}
+                        375c1a9a02e768dad7bf7b631674ad246fe995b36fc0b2f75b0f6567d45c5af8
+
+07 Crypto Rules         CTF{crypto_rules_chain_complete}
+                        62f59cc3638b5beb62ff46561c90a2131da357b79b6fd804f03479b6ae2c5f2f
+
+08 LLM Prompt           CTF{indirect_prompt_injection_tool_calls_are_real}
+                        70e894523f4b0c1442950f7480d9c5feda5d0b7eb026a5b7d55d97210755ac2e
+
+09 Api Scanner          CTF{scanner_queue_command_injection}
+                        cad1a9ae06595bdeb5268044b2777a1c2e3d885345c99723c508179060acfe62
+
+10 Gus's Audit          flag{fring_signed_nothing_trusted_everything}
+                        31679697ba818fc5531776559583cc0ae1bfcc1f5157d611361f60f0dfc229b2
+
+Each numbered folder in this directory holds the downloaded files for
+that challenge plus a SOLUTION.txt explaining exactly how it was solved.

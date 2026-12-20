@@ -1,0 +1,28 @@
+Challenge 02 - PCAP Lab (port 8088)
+
+FLAG:       CTF{pcap_archive_spot_the_odd_receipt}
+ACCESS_KEY: 7202ba8d51a6a931647d861daa5b17f0ec479876aacd6b666d800dd2e1f18b4b
+
+FILES
+  pollos-delivery.pcap        - downloaded from /capture (the starting pcap)
+  red-ledger.pcap             - 1st chained pcap (mostly a decoy branch)
+  blue-harvest.pcap           - 2nd chained pcap (the real branch)
+  here_is_the_real_flag_17.txt - the real file among ~128 decoys
+
+METHOD (multi-hop pcap chase, heavily red-herring'd)
+1. pollos-delivery.pcap contains UDP packets tagged mark=red and
+   mark=blue, each carrying fragments of a directory name.
+   - Following "mark=red" leads to /static/r3d_w1nner_vault/red-ledger.pcap
+     -> a dead end / joke payload ("blue was the right colour from the
+     start, LOL"). This is the decoy branch.
+   - Following "mark=blue" instead leads to
+     /static/x7_p0llos_4b1f/blue-harvest.pcap - the real branch.
+2. blue-harvest.pcap carries an ICMP channel ("P2-HEX") that decodes to
+   another directory name: m4n1fest_warehouse_9c2.
+3. /static/m4n1fest_warehouse_9c2/ is a huge decoy directory: 100 numbered
+   .pcap files (all identical decoy payloads) and ~28 .txt files, almost
+   all containing fake flags (CTF{not_this_one}, CTF{wrong}, etc).
+4. The real file, here_is_the_real_flag_17.txt, stands out because its
+   number (17) breaks the otherwise strict mod-8 numbering pattern used by
+   every other "flag-looking" filename group in that directory. Its own
+   content even hints "spot the odd receipt."

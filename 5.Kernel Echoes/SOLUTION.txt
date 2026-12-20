@@ -1,0 +1,22 @@
+Challenge 05 - Kernel Echoes (port 8089)
+
+FLAG:       CTF{kernel_echoes_need_old_runtime}
+ACCESS_KEY: 5cd5eead59474cefc2089764040568f254b63b566dbcd4811c8ef136495a8dc9
+
+FILES
+  bundle.zip - original download from /download
+  mystery    - the ELF binary extracted from bundle.zip
+  README.txt - challenge's own readme
+  run.sh     - helper script shipped in the bundle
+
+METHOD
+1. Static/dynamic analysis of "mystery" (pyelftools + Capstone, plus one
+   gdb breakpoint to read a runtime value) recovers a hidden comparison:
+   the binary checks the reported kernel release string against "2.6.32"
+   before it will proceed past a gate.
+2. Run it while spoofing that kernel release via glibc's vDSO/uname
+   override mechanism:
+     LD_ASSUME_KERNEL=2.6.32 ./mystery
+   (done inside a real Linux environment - WSL Ubuntu, since the host
+   lacked native ELF tooling)
+3. Output: "legacy runtime accepted" followed by the flag and access key.

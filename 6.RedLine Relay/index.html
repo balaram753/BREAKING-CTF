@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RedLine Relay</title>
+  <style>
+    :root { color-scheme: dark; --green:#9dff43; --green2:#35ff7f; --white:#f3f6ee; --text:#e7eee4; --muted:#9aa395; --line:rgba(157,255,67,.34); --dark:#020402; }
+    * { box-sizing:border-box; }
+    body { min-height:100vh; margin:0; overflow:hidden; background:#000; color:var(--text); font-family:'Courier New',monospace; }
+    body::before { position:fixed; inset:-16%; pointer-events:none; content:''; background:radial-gradient(ellipse at 50% 18%, rgba(255,255,255,.16), transparent 26%), radial-gradient(ellipse at 36% 34%, rgba(157,255,67,.22), transparent 16%), radial-gradient(ellipse at 64% 36%, rgba(255,255,255,.18), transparent 18%), repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 8px); filter:blur(.2px); opacity:.7; animation:bgWave 9s ease-in-out infinite alternate; }
+    body::after { position:fixed; inset:0; pointer-events:none; content:''; background:repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 5px), linear-gradient(90deg, transparent, rgba(157,255,67,.09), transparent); mix-blend-mode:screen; opacity:.52; animation:scan 2.4s steps(8) infinite; }
+    @keyframes bgWave { from { transform:translateY(-2%) scale(1); } to { transform:translateY(3%) scale(1.06); } }
+    @keyframes scan { 50% { opacity:.82; transform:translateY(10px); } }
+    @keyframes glitch { 0%,100%{transform:none;filter:none;} 14%{transform:translateX(2px);filter:contrast(1.3);} 18%{transform:translateX(-3px);} 42%{text-shadow:3px 0 var(--green),-3px 0 #fff;} 47%{text-shadow:-2px 0 var(--green2),2px 0 #fff;} }
+    @keyframes bars { 0% { transform:scaleY(.66); opacity:.55; } 50% { transform:scaleY(1.15); opacity:.95; } 100% { transform:scaleY(.78); opacity:.7; } }
+    @keyframes flicker { 0%,100% { opacity:1; } 47% { opacity:.68; } 51% { opacity:.98; } 66% { opacity:.76; } }
+    .app { position:relative; z-index:1; min-height:100vh; display:grid; place-items:center; padding:14px; }
+    .screen { position:relative; width:min(430px,100%); min-height:min(760px, calc(100vh - 28px)); overflow:hidden; border:1px solid var(--line); border-radius:24px; background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 30%),#020302; box-shadow:0 0 54px rgba(157,255,67,.18), inset 0 0 42px rgba(255,255,255,.04); padding:18px; }
+    .screen::before { position:absolute; inset:0; pointer-events:none; content:''; background:linear-gradient(90deg, transparent 0 48%, rgba(255,255,255,.10) 50%, transparent 52% 100%), repeating-linear-gradient(90deg, rgba(157,255,67,.055) 0 1px, transparent 1px 11px); opacity:.35; }
+    .hidden { display:none !important; }
+    .eyebrow { position:relative; z-index:1; margin:0 0 8px; color:var(--green); font-size:.76rem; font-weight:900; text-transform:uppercase; }
+    h1 { position:relative; z-index:1; margin:0 0 12px; color:var(--white); font-size:3.2rem; line-height:.9; text-shadow:0 0 16px rgba(255,255,255,.45),0 0 26px rgba(157,255,67,.28); animation:glitch 3.8s infinite; }
+    h2 { color:var(--green); font-size:1.1rem; }
+    p,label { position:relative; z-index:1; color:var(--muted); line-height:1.45; }
+    button,input { position:relative; z-index:1; width:100%; min-height:46px; border:1px solid rgba(157,255,67,.62); border-radius:6px; font:900 1rem 'Courier New',monospace; }
+    button { margin-top:10px; background:linear-gradient(180deg,#d7ff78,#7efb39); color:#061006; text-transform:uppercase; box-shadow:0 0 22px rgba(157,255,67,.22); }
+    input { margin:8px 0 10px; background:#050805; color:var(--white); padding:0 12px; }
+    .msg { position:relative; z-index:1; border:1px solid rgba(157,255,67,.22); border-radius:7px; background:rgba(255,255,255,.045); margin:8px 0; padding:9px 10px; opacity:0; transform:translateY(10px); transition:opacity .42s ease, transform .42s ease; }
+    .msg.live { opacity:1; transform:translateY(0); }
+    .msg strong { color:var(--green); }
+    .danger { color:#e9fff0; font-weight:900; }
+    .timer { color:var(--green); font-size:1.6rem; font-weight:900; }
+    .flag { border-left:4px solid var(--green); background:rgba(157,255,67,.12); color:#eaffdf; padding:10px 12px; }
+    .bootgrid { position:relative; z-index:1; min-height:138px; max-height:178px; border:1px solid rgba(157,255,67,.20); background:rgba(0,0,0,.42); padding:10px; overflow:hidden; }
+    .boot-actions { position:absolute; z-index:3; left:18px; right:18px; bottom:18px; margin-top:0; padding-top:8px; background:linear-gradient(180deg, transparent, rgba(0,0,0,.92) 28%); }
+    .small { font-size:.9rem; }
+    .phantom { position:relative; z-index:1; height:205px; margin:4px 0 12px; overflow:hidden; border:1px solid rgba(255,255,255,.12); background:radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.22), transparent 18%), #010201; }
+    .phantom::before { position:absolute; inset:0; content:''; background:linear-gradient(90deg, transparent 0 5%, rgba(255,255,255,.98) 6% 7%, transparent 8% 14%, rgba(157,255,67,.75) 15% 17%, transparent 18% 31%, rgba(255,255,255,.88) 32% 34%, transparent 35% 46%, rgba(157,255,67,.85) 47% 49%, transparent 50% 64%, rgba(255,255,255,.94) 65% 67%, transparent 68% 78%, rgba(157,255,67,.78) 79% 81%, transparent 82% 94%, rgba(255,255,255,.75) 95% 96%, transparent 97%); transform-origin:bottom; animation:bars 1.1s steps(5) infinite; opacity:.82; }
+    .phantom::after { position:absolute; left:50%; bottom:-20px; width:210px; height:270px; transform:translateX(-50%); content:''; background:radial-gradient(ellipse at 50% 21%, rgba(255,255,255,.38), transparent 10%), radial-gradient(ellipse at 50% 29%, #050805 0 17%, transparent 18%), radial-gradient(ellipse at 50% 42%, #070907 0 34%, transparent 35%), radial-gradient(ellipse at 50% 88%, #040604 0 49%, transparent 50%); filter:contrast(1.4); box-shadow:0 0 42px rgba(255,255,255,.16); animation:flicker 2.3s steps(7) infinite; }
+    .face-noise { position:absolute; z-index:2; left:50%; top:48px; width:76px; height:82px; transform:translateX(-50%); background:repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 1px, transparent 1px 4px), repeating-linear-gradient(0deg, transparent 0 6px, rgba(157,255,67,.22) 6px 7px); mix-blend-mode:screen; opacity:.7; animation:glitch 1.9s infinite; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="screen" id="boot">
+      <p class="eyebrow">ctOS ghost loader / unauthorized client</p>
+      <h1>REDLINE<br>RELAY</h1>
+      <div class="phantom"><div class="face-noise"></div></div>
+      <div class="bootgrid" id="bootLines"></div>
+      <div class="boot-actions hidden" id="bootActions">
+        <p class="small">Relay handshake staged. Manual entry required.</p>
+        <button onclick="startLogin()">Enter relay</button>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="login">
+      <p class="eyebrow">live server socket</p>
+      <h1>CREW<br>VERIFY</h1>
+      <p class="danger">Unknown handset joined. Team members demand proof.</p>
+      <p>Answer within <span class="timer" id="timer">15</span> seconds or watchdog closes the app.</p>
+      <label>Team confirmation code</label>
+      <input id="identity" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button onclick="checkIdentity()">Confirm identity</button>
+      <p id="loginError" class="danger"></p>
+      <div id="loginFeed"></div>
+    </section>
+
+    <section class="screen hidden" id="chat">
+      <p class="eyebrow">shadow-room / verified</p>
+      <h1>CREW<br>CHAT</h1>
+      <div id="chatFeed"></div>
+      <button id="sysBtn" class="hidden" onclick="show('sysadmin')">Sysadmin dashboard</button>
+    </section>
+
+    <section class="screen hidden" id="sysadmin">
+      <p class="eyebrow">sysadmin dashboard</p>
+      <h1>ROOT<br>GATE</h1>
+      <p>Second-stage passphrase required.</p>
+      <input id="rootPhrase" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button onclick="checkRoot()">Unlock dashboard</button>
+      <p id="rootError" class="danger"></p>
+      <p id="flag" class="flag hidden"></p>
+      <button onclick="show('chat')">Back to chat</button>
+    </section>
+  </main>
+
+<script>
+const decoys = ['RED-ACCESS', 'MATRIX-ROOT', 'admin:redline', 'mobile_decoy_only'];
+const identityHex = '4156573e245b203e502345565d525d47';
+const identityKey = 0x13;
+const rootBlob = '=UmcpdXLu92ctlmcjpDdv9mc';
+const flagHex = '6473615c5542434b4e4942784a48454e4b4278545346534e447854424455425378444f464e495a';
+const accessHex = '1410124416461e4617154210111f4346431045411045111416111013464315131141421e1e12451411414417451541101245174111121110431312441246411f';
+const flagKey = 0x27;
+const loginMessages = [
+  ['r00t_mara', 'unknown handset joined the relay.'],
+  ['byte_ghost', 'verify them. no silent watchers.'],
+  ['watchdog', '15 second identity window armed.']
+];
+const chatMessages = [
+  ['r00t_mara', 'Verification passed. Let the handset read only lower rooms.'],
+  ['byte_ghost', 'The build still carries old secrets. Ugly but useful.'],
+  ['watchdog', 'Root gate button released.']
+];
+let countdown = 15;
+let timerHandle = null;
+let feedHandle = null;
+
+function teamCode() {
+  let out = '';
+  for (let i = 0; i < identityHex.length; i += 2) out += String.fromCharCode(parseInt(identityHex.slice(i, i + 2), 16) ^ identityKey);
+  return out;
+}
+function normalizeCode(value) { return value.trim().toUpperCase().replace(/[\u2010\u2011\u2012\u2013\u2014\u2212]/g, '-').replace(/\s+/g, ''); }
+function validTeamCodes() {
+  const exact = teamCode();
+  return [exact, exact.replace('C0VENANT', 'COVENANT')];
+}
+function decodeHex(hex, key) { let out=''; for (let i=0; i<hex.length; i+=2) out += String.fromCharCode(parseInt(hex.slice(i, i+2), 16) ^ key); return out; }
+function rootPassphrase() { return atob(rootBlob.split('').reverse().join('')); }
+function finalFlag() { return decodeHex(flagHex, flagKey); }
+function show(id) { for (const el of document.querySelectorAll('.screen')) el.classList.add('hidden'); document.getElementById(id).classList.remove('hidden'); }
+function addMsg(box, who, text) { const el=document.createElement('div'); el.className='msg'; el.innerHTML='<strong>'+who+':</strong> '+text; box.appendChild(el); setTimeout(()=>el.classList.add('live'),80); }
+function streamMessages(targetId, messages, delay, done) { clearInterval(feedHandle); const box=document.getElementById(targetId); box.innerHTML=''; let i=0; feedHandle=setInterval(()=>{ addMsg(box,messages[i][0],messages[i][1]); i++; if(i>=messages.length){ clearInterval(feedHandle); if(done) setTimeout(done, delay); } }, delay); }
+function boot() {
+  const lines=['signal mask compiled','ghost waveform locked','watchdog waits for manual entry'];
+  const box=document.getElementById('bootLines'); let i=0;
+  const noise=setInterval(()=>{ const hex=Math.random().toString(16).slice(2,10).toUpperCase(); addMsg(box,'0x'+hex, lines[i] || 'route jitter '+hex); i++; if(i>=lines.length){ clearInterval(noise); setTimeout(()=>document.getElementById('bootActions').classList.remove('hidden'),900); } },3000);
+}
+function startLogin() {
+  show('login'); countdown=15; document.getElementById('timer').textContent=countdown; document.getElementById('identity').value=''; document.getElementById('loginError').textContent='';
+  streamMessages('loginFeed', loginMessages, 3000);
+  clearInterval(timerHandle);
+  timerHandle=setInterval(()=>{ countdown-=1; document.getElementById('timer').textContent=countdown; if(countdown<=0) closeForTimeout(); },1000);
+}
+function closeForTimeout() {
+  clearInterval(timerHandle); clearInterval(feedHandle); document.body.innerHTML='<main class="app"><section class="screen"><p class="eyebrow">watchdog terminated session</p><h1>APP<br>CLOSED</h1><p class="danger">Identity window expired.</p></section></main>';
+  setTimeout(()=>{ try { if(window.RedLineNative && typeof RedLineNative.closeApp === 'function') RedLineNative.closeApp(); } catch(e) {} }, 1200);
+}
+function checkIdentity() {
+  const input = document.getElementById('identity');
+  if(!validTeamCodes().includes(normalizeCode(input.value))) {
+    document.getElementById('loginError').textContent='Wrong answer. Timer is still running.';
+    input.value='';
+    input.focus();
+    return;
+  }
+  clearInterval(timerHandle);
+  clearInterval(feedHandle);
+  show('chat');
+  document.getElementById('sysBtn').classList.remove('hidden');
+  streamMessages('chatFeed', chatMessages, 3000);
+}
+function checkRoot() {
+  if(document.getElementById('rootPhrase').value.trim()!==rootPassphrase()) { document.getElementById('rootError').textContent='Rejected. Sysadmin phrase mismatch.'; return; }
+  document.getElementById('rootError').textContent=''; const flag=document.getElementById('flag'); flag.textContent='FLAG: '+finalFlag()+'\nACCESS_KEY: '+decodeHex(accessHex, flagKey); flag.classList.remove('hidden');
+}
+boot();
+</script>
+</body>
+</html>

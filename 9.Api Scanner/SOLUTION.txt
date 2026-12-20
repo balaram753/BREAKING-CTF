@@ -1,0 +1,51 @@
+Challenge 09 - Api Scanner (port 8082)
+
+FLAG:       CTF{scanner_queue_command_injection}
+ACCESS_KEY: cad1a9ae06595bdeb5268044b2777a1c2e3d885345c99723c508179060acfe62
+            (access key rotates on rebuild; flag is static)
+
+No downloadable artifact exists for this one - it's a live API with a
+command-injection bug. There is nothing to save except the technique
+itself, documented below, plus the key requests used.
+
+ENDPOINT
+  POST /api/scan   (application/x-www-form-urlencoded, field: url)
+  GET  /files/<name>  (a "staging" directory the app itself describes as
+                        serving generated files "only briefly")
+
+METHOD
+1. SSRF filter bypass: the app rejects an internal/own-host destination
+   given as a literal IP, but accepts an alternate encoding of the SAME
+   IP, e.g. the decimal form of 10.20.3.242 -> 169083890.
+     url=http://169083890:8084/
+2. OS command injection: appending a shell metacharacter (; or && or |)
+   followed by a command switches the JSON response's "status" field to
+   "command_injection" and actually EXECUTES the command server-side.
+   Example:
+     url=http://169083890:8084/; id
+   Both "stdout" and "stderr" in the response are ALWAYS hardcoded
+   placeholder strings (never real output) - but the exit code field IS
+   real and reflects the injected command's true exit status. That is
+   the only live data channel out.
+3. Turned that exit-code channel into an exact byte-reader (NOT a brute
+   force / guessing attack - this reads deterministically, one byte per
+   request): for each byte offset i of /app/flag.txt, inject
+     python3 -c "import sys; sys.exit(open('/app/flag.txt','rb').read()[i])"
+   The returned exit code IS the byte value (0-255) at that offset.
+   Repeating this for i = 0..112 (file length found the same way, via
+   `wc -c < /app/flag.txt`) recovers the whole file:
+     CTF{scanner_queue_command_injection}
+     ACCESS_KEY=cad1a9ae06595bdeb5268044b2777a1c2e3d885345c99723c508179060acfe62
+
+NOTES / DEAD ENDS (for anyone revisiting this)
+- Avoid "$(...)" / backtick command substitution inside the injected
+  command - it appears to hang the worker process rather than just being
+  filtered. Keep injected commands to single, simple invocations.
+- The real "staging" directory referenced in the app's own source is
+  /tmp/pollos-site, confirmed via blind `grep -qE` probes against
+  /app/app.py (same injection channel). It is cleaned almost
+  instantly (source shows a daemon sweep thread with a sub-second
+  sleep), so racing it over separate HTTP requests did not work in
+  testing - the /files/ route and its listing also appear to be backed
+  by an in-memory registry, not a raw directory listing, since manually
+  placed files there were never visible via GET /files/<name>.

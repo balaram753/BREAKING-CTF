@@ -1,0 +1,23 @@
+Challenge 06 - RedLine Relay (port 8081)
+
+FLAG:       CTF{redline_mobile_static_secret_chain}
+ACCESS_KEY: 375c1a9a02e768dad7bf7b631674ad246fe995b36fc0b2f75b0f6567d45c5af8
+            (note: access key rotates on container rebuild - re-extract if
+            it's rejected; the flag itself is static)
+
+FILES
+  app.apk     - downloaded from /download
+  index.html  - assets/www/index.html extracted from the APK
+
+METHOD
+The "app" is just an HTML/JS WebView wrapper - no apktool/jadx needed, no
+real native code to reverse. All "security" is client-side JS obfuscation
+inside index.html:
+  - identityHex / identityKey (0x13) -> hex-XOR decode -> team code
+    "RED-7H3-C0VENANT"
+  - rootBlob -> reversed base64 -> more config
+  - flagHex / flagKey (0x27) -> hex-XOR decode -> the flag
+  - accessHex -> same scheme -> the access key
+
+Decode with a short Python one-liner: take the hex string, XOR every byte
+with the given single-byte key, decode as text.

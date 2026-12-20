@@ -1,0 +1,25 @@
+Challenge 04 - System Controller (port 8083, SSH on 2222)
+
+FLAG:       CTF{jack_hijacked_the_controller_path}
+ACCESS_KEY: 04d13eb2d12ff532024d63981940d170ea7e99dcc982040bcf5fed75046a5cdf
+
+FILES
+  jack_key - the OpenSSH private key used to log in as user "jack"
+
+METHOD
+1. The web root at port 8083 sets a cookie "jack_backup" whose value is
+   base64 for the path hide/hide2/hide3/justhideit/file.pem.
+2. Fetching that path returns jack_key (an OpenSSH private key).
+   ssh -i jack_key -p 2222 jack@10.20.3.242
+3. On the box: /tmp is mounted noexec. There is a setuid-root binary
+   /usr/local/bin/controller-maint (it requires a --health flag, found via
+   its own usage error) which calls execlp() on the bare program name
+   "controller-check" - i.e. it trusts $PATH.
+4. PATH-hijack it: write a malicious "controller-check" into a directory
+   that IS executable, e.g. /home/jack/bin (NOT /tmp, which is noexec).
+   It must be a Python script, not Bash - Bash drops the setuid privilege
+   back to the real UID when invoked without -p; Python does not.
+   The script does os.setuid(0); os.setgid(0); then reads the flag file.
+5. Run:
+     PATH=/home/jack/bin:$PATH /usr/local/bin/controller-maint --health
+   -> prints the flag and access key as root.

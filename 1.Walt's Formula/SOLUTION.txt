@@ -1,0 +1,22 @@
+Challenge 01 - Walt's Formula (port 8084)
+
+FLAG:       flag{heisenberg_hides_in_plain_sight}
+ACCESS_KEY: 1b3770963e78b9e36794ce6dc0d2e6226240e207233f776aba9df145b91bb65b
+
+FILES
+  family_photo.jpg     - downloaded from /evidence
+  lab_notes.txt        - extracted from a ZIP appended after the JPEG's data
+  chemical_formula.png - pointed to by lab_notes.txt
+
+METHOD
+1. family_photo.jpg has a second ZIP archive appended after the real JPEG
+   data. Find it by searching for the ZIP local-file-header signature
+   "PK\x03\x04" (NOT the JPEG EOI marker \xff\xd9 - a later, coincidental
+   \xff\xd9 inside the ZIP's own compressed bytes gives a corrupt offset).
+2. Extracting that trailing ZIP gives lab_notes.txt, which points to
+   chemical_formula.png.
+3. The access key is appended as trailing bytes after chemical_formula.png's
+   PNG IEND chunk (ACCESS_KEY=... in plain text after the image data ends).
+4. The flag is hidden inside the PNG's own chunk structure: parsing the PNG
+   chunks (IHDR, tEXt, tEXt, IDAT, IEND) reveals a tEXt chunk with keyword
+   "Result" containing the flag.

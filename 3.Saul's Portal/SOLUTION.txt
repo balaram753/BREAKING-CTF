@@ -1,0 +1,21 @@
+Challenge 03 - Saul's Portal (port 8085)
+
+FLAG:       flag{saul_legacy_case_code_bypass}
+ACCESS_KEY: 06373ce7a056fd4ed1ab48bf9624405e2b5dad4aa1c85bc9f2eea76c3bdf6977
+
+FILES
+  app.py     - the Flask app's source (downloaded as source.zip and extracted)
+  README.md  - accompanying readme
+
+METHOD
+app.py contains a hidden "legacy_case_override" backdoor function:
+  - It triggers only when the submitted username contains both "saul" and
+    "admin" (case-insensitive), e.g. username=saul_admin.
+  - The password is hardcoded as "billable".
+  - case_code is checked with an HMAC-safe compare against a value
+    deterministically derived from the username (pattern: "9-saul-admin").
+
+Login request that works:
+  POST / with username=saul_admin, password=billable,
+  case_code=9-saul-admin
+-> returns the flag and access key directly in the response.

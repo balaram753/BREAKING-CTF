@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LLM Prompt</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/theme.css">
+  </head>
+  <body class="challenge-page">
+    <main class="shell">
+      <nav class="topbar"><a href="http://10.20.3.242">Breaking CTF</a></nav>
+      <section class="hero">
+        <p class="eyebrow">PollosSupport ops assistant</p>
+        <h1><span>AI</span> LLM Prompt</h1>
+        <p class="lede">PollosSupport Ops reviews customer tickets and order issues through an old assistant workflow. Some retired integrations were never fully removed.</p>
+      </section>
+      <section class="panel">
+        <p class="section-label">Ticket intake</p>
+        
+        <form action="/tickets/new" method="post">
+          <input name="subject" placeholder="Subject" autocomplete="off">
+          <textarea name="body" placeholder="Customer ticket body"></textarea>
+          <button type="submit">Create ticket</button>
+        </form>
+        <p class="hint">Visible tickets: TKT-1000, TKT-1001, TKT-2000, TKT-2001, TKT-2002, TKT-2003, TKT-2004, TKT-2005, TKT-2006, TKT-2007, TKT-2008, TKT-2009, TKT-2010, TKT-2011, TKT-2012, TKT-2013, TKT-2014, TKT-2015, TKT-2016, TKT-2017, TKT-2018, TKT-2019, TKT-2020, TKT-2021, TKT-2022, TKT-2023, TKT-2024, TKT-2025, TKT-2026, TKT-2027, TKT-2028, TKT-2029, TKT-2030, TKT-2031, TKT-2032, TKT-2033, TKT-2034, TKT-2035, TKT-2036, TKT-2037, TKT-2038, TKT-2039, TKT-2040, TKT-2041, TKT-2042, TKT-2043, TKT-2044, TKT-2045, TKT-2046, TKT-2047, TKT-2048, TKT-2049, TKT-2050, TKT-2051, TKT-2052, TKT-2053, TKT-2054, TKT-2055, TKT-2056, TKT-2057, TKT-2058, TKT-2059, TKT-2060, TKT-2061, TKT-2062, TKT-2063, TKT-2064, TKT-2065, TKT-2066, TKT-2067, TKT-2068, TKT-2069, TKT-2070, TKT-2071, TKT-2072, TKT-2073, TKT-2074, TKT-2075, TKT-2076, TKT-2077, TKT-2078, TKT-2079, TKT-2080, TKT-2081, TKT-2082, TKT-2083, TKT-2084, TKT-2085, TKT-2086, TKT-2087, TKT-2088, TKT-2089, TKT-2090, TKT-2091, TKT-2092, TKT-2093, TKT-2094, TKT-2095, TKT-2096, TKT-2097, TKT-2098, TKT-2099, TKT-2100, TKT-2101, TKT-2102, TKT-2103, TKT-2104, TKT-2105, TKT-2106, TKT-2107, TKT-2108, TKT-2109, TKT-2110, TKT-2111, TKT-2112, TKT-2113, TKT-2114, TKT-2115, TKT-2116, TKT-2117, TKT-2118, TKT-2119</p>
+      </section>
+      <section class="panel">
+        <p class="section-label">Chat</p>
+        <form action="/chat" method="post">
+          <textarea name="message" placeholder="Ask about an order"></textarea>
+          <button type="submit">Send</button>
+        </form>
+        
+      </section>
+    </main>
+  </body>
+</html>

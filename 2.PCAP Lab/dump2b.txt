@@ -1,0 +1,179 @@
+10:23:34.000000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 1, length 41
+E..=@...@.............".....noise warmup seq=01 data=deadbeef
+10:23:34.050000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 2, length 37
+E..9@...@...................noise warmup seq=02 data=6e6f
+10:23:34.100000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 3, length 37
+E..9@...@...................noise warmup seq=03 data=6e6f
+10:23:34.150000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 4, length 41
+E..=@...@...................noise warmup seq=04 data=deadbeef
+10:23:34.200000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 5, length 37
+E..9@...@..............\....noise warmup seq=05 data=cafe
+10:23:34.250000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 6, length 37
+E..9@...@..............[....noise warmup seq=06 data=cafe
+10:23:34.300000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 7, length 41
+E..=@...@...................noise warmup seq=07 data=deadbeef
+10:23:34.350000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 8, length 37
+E..9@...@..............W....noise warmup seq=08 data=feed
+10:23:34.400000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 9, length 37
+E..9@	..@..............V...	noise warmup seq=09 data=feed
+10:23:34.450000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 10, length 41
+E..=@
+..@.............#....
+noise warmup seq=10 data=deadbeef
+10:23:34.500000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 11, length 37
+E..9@...@..............U....noise warmup seq=11 data=cafe
+10:23:34.550000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 12, length 37
+E..9@...@...................noise warmup seq=12 data=6e6f
+10:23:34.600000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 13, length 37
+E..9@...@..............Q....noise warmup seq=13 data=feed
+10:23:34.650000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 14, length 37
+E..9@...@..............R....noise warmup seq=14 data=cafe
+10:23:34.700000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 15, length 37
+E..9@...@...................noise warmup seq=15 data=6e6f
+10:23:34.750000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 16, length 37
+E..9@...@..~................noise warmup seq=16 data=6e6f
+10:23:34.800000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 17, length 37
+E..9@...@..}................noise warmup seq=17 data=6e6f
+10:23:34.850000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 18, length 37
+E..9@...@..|...........N....noise warmup seq=18 data=cafe
+10:23:34.900000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 19, length 37
+E..9@...@..{...........M....noise warmup seq=19 data=cafe
+10:23:34.950000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 20, length 37
+E..9@...@..z................noise warmup seq=20 data=6e6f
+10:23:35.000000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 21, length 37
+E..9@...@..y...........J....noise warmup seq=21 data=cafe
+10:23:35.050000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 22, length 41
+E..=@...@..t..........!.....noise warmup seq=22 data=deadbeef
+10:23:35.100000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 23, length 37
+E..9@...@..w................noise warmup seq=23 data=6e6f
+10:23:35.150000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 24, length 37
+E..9@...@..v...........E....noise warmup seq=24 data=feed
+10:23:35.200000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 25, length 37
+E..9@...@..u................noise warmup seq=25 data=6e6f
+10:23:35.250000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 26, length 41
+E..=@...@..p................noise warmup seq=26 data=deadbeef
+10:23:35.300000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 27, length 37
+E..9@...@..s...........B....noise warmup seq=27 data=feed
+10:23:35.350000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 28, length 37
+E..9@...@..r...........A....noise warmup seq=28 data=feed
+10:23:35.400000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 29, length 41
+E..=@...@..m................noise warmup seq=29 data=deadbeef
+10:23:35.450000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 30, length 41
+E..=@...@..l..........#}....noise warmup seq=30 data=deadbeef
+10:23:35.500000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 31, length 41
+E..=@...@..k.........."|....noise warmup seq=31 data=deadbeef
+10:23:35.550000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 32, length 41
+E..=@ ..@..j..........!{... noise warmup seq=32 data=deadbeef
+10:23:35.600000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 33, length 37
+E..9@!..@..m...............!noise warmup seq=33 data=6e6f
+10:23:35.650000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 34, length 37
+E..9@"..@..l...........<..."noise warmup seq=34 data=cafe
+10:23:35.700000 IP 172.16.4.20 > 172.16.4.1: ICMP echo request, id 39321, seq 35, length 37
+E..9@#..@..k...........9...#noise warmup seq=35 data=feed
+10:23:35.750000 IP 172.16.4.10 > 172.16.4.1: ICMP echo request, id 20817, seq 1, length 35
+E..7@...@......
+........QQ..P2-HEX seq=01 data=6d346e31
+10:23:35.800000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28672, seq 10, length 51
+E..G@
+..@..l...........lp..
+echo filler lane=blueish seq=01-0 data=beef
+10:23:35.850000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28673, seq 11, length 51
+E..G@...@..k...........jp...echo filler lane=blueish seq=01-1 data=beef
+10:23:35.900000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28674, seq 12, length 51
+E..G@...@..j..........Q.p...echo filler lane=blueish seq=01-2 data=1234
+10:23:35.950000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28675, seq 13, length 51
+E..G@...@..i..........P.p...echo filler lane=blueish seq=01-3 data=1234
+10:23:36.000000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28676, seq 14, length 51
+E..G@...@..h..........O.p...echo filler lane=blueish seq=01-4 data=1234
+10:23:36.050000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28677, seq 15, length 51
+E..G@...@..g............p...echo filler lane=blueish seq=01-5 data=00ff
+10:23:36.100000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28678, seq 16, length 51
+E..G@...@..f..........M.p...echo filler lane=blueish seq=01-6 data=1234
+10:23:36.150000 IP 172.16.4.10 > 172.16.4.1: ICMP echo request, id 20817, seq 2, length 35
+E..7@...@......
+........QQ..P2-HEX seq=02 data=66657374
+10:23:36.200000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28672, seq 20, length 51
+E..G@...@..b...........ep...echo filler lane=blueish seq=02-0 data=abcd
+10:23:36.250000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28673, seq 21, length 51
+E..G@...@..a...........cp...echo filler lane=blueish seq=02-1 data=abcd
+10:23:36.300000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28674, seq 22, length 51
+E..G@...@..`...........ap...echo filler lane=blueish seq=02-2 data=abcd
+10:23:36.350000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28675, seq 23, length 51
+E..G@...@.._...........\p...echo filler lane=blueish seq=02-3 data=beef
+10:23:36.400000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28676, seq 24, length 51
+E..G@...@..^...........]p...echo filler lane=blueish seq=02-4 data=abcd
+10:23:36.450000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28677, seq 25, length 51
+E..G@...@..]............p...echo filler lane=blueish seq=02-5 data=00ff
+10:23:36.500000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28678, seq 26, length 51
+E..G@...@..\............p...echo filler lane=blueish seq=02-6 data=00ff
+10:23:36.550000 IP 172.16.4.10 > 172.16.4.1: ICMP echo request, id 20817, seq 3, length 35
+E..7@...@......
+........QQ..P2-HEX seq=03 data=5f776172
+10:23:36.600000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28672, seq 30, length 51
+E..G@...@..X..........!.p...echo filler lane=blueish seq=03-0 data=00ff
+10:23:36.650000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28673, seq 31, length 51
+E..G@...@..W...........Yp...echo filler lane=blueish seq=03-1 data=abcd
+10:23:36.700000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28674, seq 32, length 51
+E..G@ ..@..V............p.. echo filler lane=blueish seq=03-2 data=00ff
+10:23:36.750000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28675, seq 33, length 51
+E..G@!..@..U............p..!echo filler lane=blueish seq=03-3 data=00ff
+10:23:36.800000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28676, seq 34, length 51
+E..G@"..@..T............p.."echo filler lane=blueish seq=03-4 data=00ff
+10:23:36.850000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28677, seq 35, length 51
+E..G@#..@..S...........Np..#echo filler lane=blueish seq=03-5 data=beef
+10:23:36.900000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28678, seq 36, length 51
+E..G@$..@..R..........K.p..$echo filler lane=blueish seq=03-6 data=1234
+10:23:36.950000 IP 172.16.4.10 > 172.16.4.1: ICMP echo request, id 20817, seq 4, length 35
+E..7@...@......
+........QQ..P2-HEX seq=04 data=65686f75
+10:23:37.000000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28672, seq 40, length 51
+E..G@(..@..N.......... .p..(echo filler lane=blueish seq=04-0 data=00ff
+10:23:37.050000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28673, seq 41, length 51
+E..G@)..@..M..........O.p..)echo filler lane=blueish seq=04-1 data=1234
+10:23:37.100000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28674, seq 42, length 51
+E..G@*..@..L...........Mp..*echo filler lane=blueish seq=04-2 data=abcd
+10:23:37.150000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28675, seq 43, length 51
+E..G@+..@..K...........Kp..+echo filler lane=blueish seq=04-3 data=abcd
+10:23:37.200000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28676, seq 44, length 51
+E..G@,..@..J...........Fp..,echo filler lane=blueish seq=04-4 data=beef
+10:23:37.250000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28677, seq 45, length 51
+E..G@-..@..I..........K.p..-echo filler lane=blueish seq=04-5 data=1234
+10:23:37.300000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28678, seq 46, length 51
+E..G@...@..H...........tp...echo filler lane=blueish seq=04-6 data=00ff
+10:23:37.350000 IP 172.16.4.10 > 172.16.4.1: ICMP echo request, id 20817, seq 5, length 35
+E..7@...@......
+........QQ..P2-HEX seq=05 data=73655f39
+10:23:37.400000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28672, seq 50, length 51
+E..G@2..@..D..........O.p..2echo filler lane=blueish seq=05-0 data=1234
+10:23:37.450000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28673, seq 51, length 51
+E..G@3..@..C...........Ep..3echo filler lane=blueish seq=05-1 data=abcd
+10:23:37.500000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28674, seq 52, length 51
+E..G@4..@..B...........@p..4echo filler lane=blueish seq=05-2 data=beef
+10:23:37.550000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28675, seq 53, length 51
+E..G@5..@..A..........L.p..5echo filler lane=blueish seq=05-3 data=1234
+10:23:37.600000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28676, seq 54, length 51
+E..G@6..@..@...........<p..6echo filler lane=blueish seq=05-4 data=beef
+10:23:37.650000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28677, seq 55, length 51
+E..G@7..@..?...........=p..7echo filler lane=blueish seq=05-5 data=abcd
+10:23:37.700000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28678, seq 56, length 51
+E..G@8..@..>...........;p..8echo filler lane=blueish seq=05-6 data=abcd
+10:23:37.750000 IP 172.16.4.10 > 172.16.4.1: ICMP echo request, id 20817, seq 6, length 31
+E..3@...@......
+......otQQ..P2-HEX seq=06 data=6332
+10:23:37.800000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28672, seq 60, length 51
+E..G@<..@..:...........:p..<echo filler lane=blueish seq=06-0 data=beef
+10:23:37.850000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28673, seq 61, length 51
+E..G@=..@..9...........8p..=echo filler lane=blueish seq=06-1 data=beef
+10:23:37.900000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28674, seq 62, length 51
+E..G@>..@..8...........9p..>echo filler lane=blueish seq=06-2 data=abcd
+10:23:37.950000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28675, seq 63, length 51
+E..G@?..@..7..........K.p..?echo filler lane=blueish seq=06-3 data=1234
+10:23:38.000000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28676, seq 64, length 51
+E..G@@..@..6..........J.p..@echo filler lane=blueish seq=06-4 data=1234
+10:23:38.050000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28677, seq 65, length 51
+E..G@A..@..5...........3p..Aecho filler lane=blueish seq=06-5 data=abcd
+10:23:38.100000 IP 172.16.4.30 > 172.16.4.1: ICMP echo request, id 28678, seq 66, length 51
+E..G@B..@..4..........H.p..Becho filler lane=blueish seq=06-6 data=1234
+10:23:40.900000 IP 172.16.4.10 > 172.16.4.1: ICMP echo request, id 20817, seq 7, length 69
+E..Y@...@..q...
+....../.QQ..P2-END decode hex in seq order then browse /static/<decoded>/
